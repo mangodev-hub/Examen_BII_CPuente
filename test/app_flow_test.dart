@@ -18,7 +18,7 @@ void main() {
 
   Future<void> enterAs(WidgetTester tester, String button) async {
     await open(tester);
-    await tester.tap(find.text(button));
+    await tester.tap(find.bySemanticsLabel(button));
     await advance(tester, const Duration(milliseconds: 500));
   }
 
@@ -41,15 +41,15 @@ void main() {
       WidgetTester tester,
     ) async {
       await open(tester);
-      expect(find.text('Entrar como andinista'), findsOneWidget);
-      expect(find.text('Entrar como rescatista'), findsOneWidget);
+      expect(find.bySemanticsLabel('Entrar como andinista'), findsOneWidget);
+      expect(find.bySemanticsLabel('Entrar como rescatista'), findsOneWidget);
 
-      await tester.tap(find.text('Entrar como andinista'));
+      await tester.tap(find.bySemanticsLabel('Entrar como andinista'));
       await advance(tester, const Duration(milliseconds: 500));
       expect(find.text('Hola, andinista'), findsOneWidget);
 
       await tapVisible(tester, 'Salir');
-      await tester.tap(find.text('Entrar como rescatista'));
+      await tester.tap(find.bySemanticsLabel('Entrar como rescatista'));
       await advance(tester, const Duration(milliseconds: 500));
       expect(find.text('Guardia en el refugio'), findsOneWidget);
 
@@ -63,7 +63,7 @@ void main() {
       expect(fakeTracking.saved, hasLength(1));
 
       await tapVisible(tester, 'Salir');
-      expect(find.text('Entrar como andinista'), findsOneWidget);
+      expect(find.bySemanticsLabel('Entrar como andinista'), findsOneWidget);
 
       await advance(tester, const Duration(seconds: 40));
       expect(fakeTracking.saved, hasLength(1));

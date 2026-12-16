@@ -15,7 +15,7 @@ void main() {
   Future<void> enterAs(WidgetTester tester, String button) async {
     await tester.pumpWidget(const CumbreSeguraApp());
     await tester.pump();
-    await tester.tap(find.text(button));
+    await tester.tap(find.bySemanticsLabel(button));
     await advance(tester, const Duration(milliseconds: 500));
   }
 
@@ -140,7 +140,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('Salir'));
     await advance(tester, const Duration(milliseconds: 500));
-    await tester.tap(find.text('Entrar como rescatista'));
+    await tester.tap(find.bySemanticsLabel('Entrar como rescatista'));
     await advance(tester, const Duration(milliseconds: 500));
 
     expect(find.text('¡Posible caída del andinista!'), findsOneWidget);
