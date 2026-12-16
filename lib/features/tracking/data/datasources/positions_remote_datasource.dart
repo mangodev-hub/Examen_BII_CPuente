@@ -29,14 +29,16 @@ class SupabasePositionsDataSource implements PositionsRemoteDataSource {
   }
 
   /// Supabase Realtime: emite la lista completa al conectarse y otra vez
-  /// con cada fila nueva.
+  /// con cada fila nueva. La más nueva primero, para que `limit` conserve
+  /// las últimas posiciones y no las primeras.
   @override
   Stream<List<ClimberPosition>> watchRecent(String climberId) {
     return _client
         .from(_table)
         .stream(primaryKey: ['id'])
         .eq('climber_id', climberId)
-        .order('recorded_at')
+        // En `stream`, `order` es descendente por defecto: se deja explícito.
+        .order('recorded_at', ascending: false)
         .limit(AppConstants.trackLength)
         .map((rows) => rows.map(ClimberPositionModel.fromJson).toList());
   }

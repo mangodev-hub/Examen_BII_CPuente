@@ -58,8 +58,14 @@ class TrackingRepositoryImpl implements TrackingRepository {
   Stream<Either<Failure, List<ClimberPosition>>> watchTrack(String climberId) {
     return _remote
         .watchRecent(climberId)
-        // La más nueva primero.
-        .map((List<ClimberPosition> list) => list.reversed.toList())
+        // La más nueva primero, sin depender del orden que entregue la fuente.
+        .map(
+          (List<ClimberPosition> list) => [...list]
+            ..sort(
+              (ClimberPosition a, ClimberPosition b) =>
+                  b.recordedAt.compareTo(a.recordedAt),
+            ),
+        )
         .asEither();
   }
 
