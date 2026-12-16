@@ -6,9 +6,9 @@ Backend: Supabase (tablas `positions`, `messages`, `fall_events`)
 
 Resumen:
 
-- `flutter test`: **41 de 41 pruebas pasan**.
+- `flutter test`: **42 de 42 pruebas pasan**.
 - `flutter analyze`: **No issues found**.
-- Prueba en teléfono: todo funciona salvo **el mapa en tiempo real**, que no se actualizó (ver fila "Mapa").
+- Prueba en teléfono: todo lo probado funciona. Quedan sin ver tres animaciones del avatar (ver la última sección). El mapa en tiempo real falló en la primera prueba y quedó corregido (ver sección "Mapa").
 
 Las capturas están en [docs/evidencia/](docs/evidencia/).
 
@@ -16,7 +16,8 @@ Las capturas están en [docs/evidencia/](docs/evidencia/).
 
 | Funcionalidad | Escenario | Cómo lo probé | Resultado | EVIDENCIA |
 |---|---|---|---|---|
-| Selección de rol | La pantalla de inicio muestra dos botones y cada uno abre su pantalla | Prueba de widget | ✅ Pasa | [app_flow_test.dart](test/app_flow_test.dart) › "Sesión R1: inicio con dos botones; cada uno abre su pantalla" |
+| Selección de rol | La pantalla de inicio muestra dos botones y cada uno abre su pantalla | Prueba de widget. En el teléfono entré como andinista | ✅ Pasa | [app_flow_test.dart](test/app_flow_test.dart) › "Sesión R1: inicio con dos botones; cada uno abre su pantalla" |
+| Pantalla de inicio | El andinista y el rescatista se ven grandes, lado a lado, y ocupan el centro de la pantalla | En el teléfono abrí la app | ✅ Se ven los dos personajes con su rol debajo, sin espacio vacío sobre los botones | [inicio_roles.png](docs/evidencia/inicio_roles.png) |
 | Salir | "Salir" vuelve al inicio y deja de enviar posiciones | Prueba de widget | ✅ Pasa | [app_flow_test.dart](test/app_flow_test.dart) › "Sesión R2" |
 
 ## Ubicación del andinista
@@ -32,7 +33,10 @@ Las capturas están en [docs/evidencia/](docs/evidencia/).
 
 | Funcionalidad | Escenario | Cómo lo probé | Resultado | EVIDENCIA |
 |---|---|---|---|---|
-| Marcador en tiempo real | Cada 15 s se guarda la posición y el marcador se mueve sin recargar | 1. Prueba de widget con datos falsos. 2. En el teléfono abrí "Mapa" a las 16:20 | ⚠️ La prueba pasa, pero **en el teléfono falla**. El mapa mostraba "Actualizado a las 16:14" cuando `positions` ya tenía filas hasta las 16:20. La pantalla del rescatista tampoco avanzaba | [app_flow_test.dart](test/app_flow_test.dart) › "Mapa E1" · [mapa_andinista.png](docs/evidencia/mapa_andinista.png) · [inicio_rescatista_clima.png](docs/evidencia/inicio_rescatista_clima.png) |
+| Marcador en tiempo real (primera prueba) | Cada 15 s se guarda la posición y el marcador se mueve sin recargar | 1. Prueba de widget con datos falsos. 2. En el teléfono abrí "Mapa" a las 16:20 | ❌ La prueba pasaba, pero **en el teléfono falló**. El mapa mostraba "Actualizado a las 16:14" cuando `positions` ya tenía filas hasta las 16:20. La pantalla del rescatista tampoco avanzaba | [mapa_andinista.png](docs/evidencia/mapa_andinista.png) · [inicio_rescatista_clima.png](docs/evidencia/inicio_rescatista_clima.png) |
+| Marcador en tiempo real (corregido) | Lo mismo, después de la corrección | 1. Nueva prueba del repositorio: la fuente entrega las posiciones en distinto orden y se comprueba que la primera sea la más nueva. Falla con el código anterior y pasa con el corregido. 2. En el teléfono entré como andinista a las 16:28 y abrí "Mapa" | ✅ Pasa. El mapa mostró "Actualizado a las 16:29", la hora del último envío | [tracking_repository_test.dart](test/features/tracking/tracking_repository_test.dart) · [app_flow_test.dart](test/app_flow_test.dart) › "Mapa E1" · [mapa_andinista_corregido.png](docs/evidencia/mapa_andinista_corregido.png) |
+
+**Causa del fallo:** en `stream()` de Supabase, `order()` es descendente por defecto, así que llegaba primero la posición más nueva. El repositorio invertía la lista creyendo que venía de la más vieja a la más nueva, y la app mostraba como "última" la primera posición guardada. La corrección pide el orden descendente de forma explícita y el repositorio ordena por `recordedAt` sin depender de la fuente.
 
 ## Clima
 
@@ -85,5 +89,5 @@ Las capturas están en [docs/evidencia/](docs/evidencia/).
 
 | Funcionalidad | Escenario | Cómo lo probé | Resultado | EVIDENCIA |
 |---|---|---|---|---|
-| Pruebas automáticas | Toda la suite | `flutter test --reporter expanded` | ✅ 41 de 41 pasan | Salida: `00:06 +41: All tests passed!` |
-| Análisis estático | Todo el proyecto | `flutter analyze` | ✅ Sin problemas | Salida: `No issues found! (ran in 36.5s)` |
+| Pruebas automáticas | Toda la suite | `flutter test` | ✅ 42 de 42 pasan | Salida: `00:09 +42: All tests passed!` |
+| Análisis estático | Todo el proyecto | `flutter analyze` | ✅ Sin problemas | Salida: `No issues found!` |
