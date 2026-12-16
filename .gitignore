@@ -55,3 +55,6 @@ supabase/.temp/
 
 # Enlaces locales de skills (rutas absolutas de esta máquina)
 .claude/
+
+# Caché de compilación de Kotlin
+android/.kotlin/
