@@ -37,7 +37,7 @@ El APK para Android está en [Releases](https://github.com/mangodev-hub/Examen_B
 | Clima | Temperatura, sensación térmica, viento y ráfagas en la última posición del andinista, desde Open-Meteo. Si la API falla, muestra un mensaje y el botón "Reintentar". |
 | Chat | Conversación en tiempo real entre los dos roles. Los avisos de caída aparecen como mensajes del sistema. |
 | Detección de caídas | Busca un patrón de caída libre seguida de un golpe fuerte en el acelerómetro. Tiene un simulador para probar sin tirar el teléfono, con una etiqueta "REAL" o "SIMULADA" que indica la fuente. |
-| Avatares animados | Animaciones Lottie de los personajes según el estado: respiración, entrada, alerta de caída, linterna de noche, "en camino", micrófono en el chat y gris sin conexión. |
+| Animaciones | Animaciones Lottie de los personajes según el estado: respiración, entrada, alerta de caída, linterna de noche, "en camino", micrófono en el chat y gris sin conexión. En el inicio, el Cotopaxi y el Chimborazo se dibujan solos y luego las nubes, los pájaros, el sol y la bandera se mueven en bucle. Si el sistema pide reducir el movimiento, se muestran quietas. |
 
 ## Arquitectura
 
