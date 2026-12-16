@@ -1,7 +1,7 @@
 name: cumbre_segura
 description: "Andinista y rescatista de guardia: ubicación, clima, chat y alerta de caídas (Cotopaxi y Chimborazo)."
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.2.0+2
 
 environment:
   sdk: ^3.14.0
