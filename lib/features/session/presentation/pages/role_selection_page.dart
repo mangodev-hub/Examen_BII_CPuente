@@ -1,6 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lottie/lottie.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_animations.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -22,6 +24,11 @@ class RoleSelectionPage extends StatelessWidget {
       backgroundColor: AppColors.surface,
       body: LayoutBuilder(
         builder: (BuildContext context, BoxConstraints viewport) {
+          // Las montañas crecen con el alto de la pantalla para que los
+          // botones se vean sin desplazar; en pantallas bajas se ocultan.
+          final double mountains = (viewport.maxHeight * 0.18).clamp(0, 180);
+          final bool showMountains = mountains >= _Mountains.minHeight;
+
           return Scrollbar(
             child: SingleChildScrollView(
               child: ConstrainedBox(
@@ -38,6 +45,10 @@ class RoleSelectionPage extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
+                      if (showMountains) ...[
+                        _Mountains(height: mountains),
+                        const SizedBox(height: AppSpacing.md),
+                      ],
                       Text(
                         AppConstants.appName,
                         style: text.headlineSmall,
@@ -60,6 +71,67 @@ class RoleSelectionPage extends StatelessWidget {
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+/// Cotopaxi y Chimborazo con el mismo trazo que los personajes. La entrada
+/// (las líneas se dibujan) se ve una vez y después solo se repite el bucle.
+class _Mountains extends StatefulWidget {
+  const _Mountains({required this.height});
+
+  /// Por debajo de este alto el dibujo ya no se distingue y no se muestra.
+  static const double minHeight = 90;
+
+  final double height;
+
+  @override
+  State<_Mountains> createState() => _MountainsState();
+}
+
+class _MountainsState extends State<_Mountains>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(vsync: this);
+
+  void _start(LottieComposition composition) {
+    _controller.duration = composition.duration;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      // Sin movimiento: el dibujo completo, quieto.
+      _controller.value = 1;
+      return;
+    }
+    const double loopFrom = AppAnimations.startMountainsLoopFrom;
+    _controller.forward(from: 0).then((_) {
+      if (!mounted) return;
+      _controller.repeat(
+        min: loopFrom,
+        max: 1,
+        period: composition.duration * (1 - loopFrom),
+      );
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ExcludeSemantics(
+      child: SizedBox(
+        height: widget.height,
+        child: AspectRatio(
+          aspectRatio: 2,
+          child: Lottie.asset(
+            AppAnimations.startMountains,
+            controller: _controller,
+            onLoaded: _start,
+            fit: BoxFit.contain,
+          ),
+        ),
       ),
     );
   }
