@@ -17,7 +17,9 @@ Las capturas están en [docs/evidencia/](docs/evidencia/).
 | Funcionalidad | Escenario | Cómo lo probé | Resultado | EVIDENCIA |
 |---|---|---|---|---|
 | Selección de rol | La pantalla de inicio muestra dos botones y cada uno abre su pantalla | Prueba de widget. En el teléfono entré como andinista | ✅ Pasa | [app_flow_test.dart](test/app_flow_test.dart) › "Sesión R1: inicio con dos botones; cada uno abre su pantalla" |
-| Pantalla de inicio | El andinista y el rescatista se ven grandes, lado a lado, y ocupan el centro de la pantalla | En el teléfono abrí la app | ✅ Se ven los dos personajes con su rol debajo, sin espacio vacío sobre los botones | [inicio_roles.png](docs/evidencia/inicio_roles.png) |
+| Pantalla de inicio | El andinista y el rescatista se ven grandes, lado a lado, cada uno con su botón "Entrar" debajo; tocar el personaje también entra | En el teléfono abrí la app. La prueba de widget busca cada botón por su nombre accesible ("Entrar como andinista" / "Entrar como rescatista") y lo toca | ✅ Pasa. Se ven los dos personajes con su nombre y su botón, centrados y sin hueco | [inicio_roles.png](docs/evidencia/inicio_roles.png) · [app_flow_test.dart](test/app_flow_test.dart) › "Sesión R1" |
+| Splash | Al abrir la app aparece el andinista de frente sobre el azul de la app | Cerré la app y la volví a abrir en el teléfono (Android 17) | ✅ Se ve el andinista de frente en un círculo blanco sobre azul | [splash.png](docs/evidencia/splash.png) |
+| Ícono de la app | El ícono es el andinista de frente | Instalé la app y abrí "Información de la aplicación" en el teléfono | ✅ El ícono adaptativo muestra al andinista de frente | [icono_app.png](docs/evidencia/icono_app.png) |
 | Salir | "Salir" vuelve al inicio y deja de enviar posiciones | Prueba de widget | ✅ Pasa | [app_flow_test.dart](test/app_flow_test.dart) › "Sesión R2" |
 
 ## Ubicación del andinista
