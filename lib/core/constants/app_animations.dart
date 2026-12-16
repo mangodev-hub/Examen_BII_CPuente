@@ -38,4 +38,13 @@ abstract final class AppAnimations {
 
   /// Sin conexión (loop, 2,4 s): en gris, semitransparente.
   static const String rescuerOffline = '$_dir/rescatista_sin_conexion.json';
+
+  // Inicio
+  /// Cotopaxi y Chimborazo (640×320, 7,6 s). De 0 a 1,6 s las líneas se
+  /// dibujan solas (entrada, una vez); de 1,6 s al final las nubes, los
+  /// pájaros, los rayos del sol y la bandera se mueven en un bucle sin salto.
+  static const String startMountains = '$_dir/montanas_inicio.json';
+
+  /// Fracción de [startMountains] donde termina la entrada y empieza el bucle.
+  static const double startMountainsLoopFrom = 1.6 / 7.6;
 }
